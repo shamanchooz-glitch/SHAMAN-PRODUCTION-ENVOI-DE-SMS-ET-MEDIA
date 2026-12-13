@@ -2030,6 +2030,12 @@ var UI = {}, CSS = [
 '.sb-box.sb-tall{height:min(84vh,760px);height:min(84dvh,760px)}',
 '.cv-hint{font-size:13px;color:#43647F;margin:0 0 10px;line-height:1.45}',
 '.cv-warn{font-size:13px;color:#9A3412;background:#FFF1E6;border-radius:8px;padding:8px 10px;margin:0 0 10px;line-height:1.4}',
+'.sb-sw{border:1.5px solid #B8DCEC;background:#F3FAFF;border-radius:12px;padding:10px 12px;margin-bottom:10px}',
+'.sb-sw.on{border-color:#2E9E5B;background:#EEF9F1}',
+'.sb-sw-row{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}',
+'.sb-sw-row input{width:22px;height:22px;flex:none}',
+'.sb-sw-s{font-size:12.5px;line-height:1.45;margin-top:6px;color:#43647F}',
+'.sb-sw-p{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;background:#2496C7;color:#fff;font-weight:600;cursor:pointer}',
 '.cv-row{background:#fff;border:1px solid #B8DCEC;border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}',
 '.cv-row.unread{border-color:#F0528C;box-shadow:0 0 0 1px #F0528C inset}',
 '.cv-row:focus-visible{outline:2px solid #F0528C}',
@@ -2057,6 +2063,40 @@ var UI = {}, CSS = [
 '.cv-pick{cursor:pointer;outline:2px dashed #7FB8D4}',
 '.cv-sel{outline:3px solid #F0528C;background:#FFE3EE !important}',
 '#sb-a .cv-act button{border:1.5px solid #1A7DA8;background:#fff;color:#1A7DA8;border-radius:8px;padding:7px 10px;font-size:13.5px;cursor:pointer}',
+'.sb-seg button[data-v="gen"]{grid-column:1/-1}',
+'.gn-card{background:#fff;border:1px solid #B8DCEC;border-radius:12px;padding:10px 12px;margin-bottom:8px}',
+'.gn-card.open{border-color:#1A7DA8}',
+'.gn-top{display:flex;align-items:center;gap:8px;cursor:pointer}',
+'.gn-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}',
+'.gn-top span{font-size:12px;color:#43647F;white-space:nowrap}',
+'.gn-fil{font-size:13px;color:#0F2436;opacity:.85;margin:3px 0 6px;cursor:pointer}',
+'.gn-j{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}',
+'.gn-jl{flex:0 0 96px;color:#43647F}',
+'.gn-bar{flex:1;height:7px;background:#E1EFF7;border-radius:4px;overflow:hidden}',
+'.gn-bar i{display:block;height:100%;background:linear-gradient(90deg,#2496C7,#F0528C)}',
+'.gn-jt{flex:0 0 auto;max-width:42%;color:#0F2436;text-align:right;line-height:1.2}',
+'.gn-det{margin-top:8px;border-top:1px dashed #B8DCEC;padding-top:8px}',
+'.gn-bloc{margin-bottom:10px}.gn-bloc h4{margin:0 0 4px;font-size:13.5px;color:#1B6F9C}',
+'.gn-l{display:flex;gap:8px;font-size:13px;padding:2px 0;border-bottom:1px solid #EEF6FB}',
+'.gn-k{flex:0 0 40%;color:#43647F}.gn-v{flex:1;min-width:0;word-wrap:break-word}',
+'.gn-bloc ul{margin:0;padding-left:18px;font-size:13px}',
+'.gn-foot{font-size:11.5px;color:#43647F}',
+'.gn2-card{background:#F3FAFF;border:1px solid #B8DCEC;border-radius:22px;padding:18px 16px;margin-bottom:14px}',
+'.gn2-eyebrow{font-size:14px;letter-spacing:.14em;color:#2496C7;text-transform:uppercase;font-weight:800;margin:0 0 10px}',
+'.gn2-big{font-size:21px;font-weight:800;line-height:1.25;margin:4px 0}',
+'.gn2-line{font-size:15px;line-height:1.4;margin:5px 0}',
+'.gn2-dim{color:#43647F;font-size:13px;line-height:1.4;margin:4px 0}',
+'.gn2-gene{margin-top:9px;font-size:16px;line-height:1.3}',
+'.gn2-gene small{color:#43647F;font-size:12.5px}',
+'.gn2-track{height:8px;border-radius:4px;background:#C9E6F3;margin-top:4px}',
+'.gn2-fill{height:8px;border-radius:4px}',
+'.gn2-chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}',
+'#sb-a .bd button.gn2-chip{flex:0 0 auto;border:1.5px solid #B8DCEC;background:#fff;color:#43647F;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:600}',
+'#sb-a .bd button.gn2-chip.on{background:linear-gradient(135deg,#F0528C,#2496C7);border-color:transparent;color:#fff}',
+'.gn2-btns{display:flex;gap:10px;margin:14px 0 10px}',
+'#sb-a .bd button.gn2-btn{flex:1;white-space:normal;border:none;background:#CBE9F5;color:#2496C7;border-radius:16px;padding:16px 10px;font-size:17px;font-weight:700;line-height:1.25}',
+'.gn2-log{font-size:14px;line-height:1.45;white-space:pre-wrap;color:#0F2436;margin-top:6px;word-wrap:break-word}',
+'.gn2-card summary{cursor:pointer;font-size:19px;font-weight:800;margin-bottom:8px}',
 '.sb-box{position:relative;display:flex;flex-direction:column;height:min(72vh,620px);height:min(72dvh,620px);min-height:360px;background:#EAF5FC;border:1px solid #B8DCEC;border-radius:14px;overflow:hidden}',
 '.sb-eh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1A7DA8;color:#fff;flex:0 0 auto}',
 '.sb-eh .sb-av{flex:0 0 38px}',
@@ -2337,6 +2377,10 @@ function consView(bd) {
 }
 
 function adminView(tab) {
+  if (EMB && tab === 'gen') {
+    Object.keys(UI.seg).forEach(function (k) { UI.seg[k].b.className = (k === tab) ? 'on' : ''; });
+    genRoot(UI.a); refreshSeg(); return;
+  }
   if (EMB && tab === 'conv') {
     Object.keys(UI.seg).forEach(function (k) { UI.seg[k].b.className = (k === tab) ? 'on' : ''; });
     convRoot(UI.a); refreshSeg(); return;
@@ -2371,10 +2415,7 @@ function adminView(tab) {
     lc.appendChild(cc); lc.appendChild(D.createTextNode(' Proposer des choix numérotés (1_, 2_, 3_…) pour certaines questions du dossier. Décochez pour que l’assistant pose la question et laisse la personne répondre librement.')); bd.appendChild(lc);
     var X = nat();
     if (X && typeof X.botSmsGet === 'function') {
-      var lab = el('label'); lab.style.cssText = 'display:block;margin:16px 0 8px'; var cb = el('input'); cb.type = 'checkbox';
-      try { cb.checked = !!X.botSmsGet(); } catch (e) {}
-      cb.onchange = function () { try { X.botSmsSet(cb.checked); } catch (e) {} };
-      lab.appendChild(cb); lab.appendChild(D.createTextNode(' Répondre aux SMS reçus et aux appels manqués avec l’assistant, et continuer la conversation sans limite par numéro (chaque réponse envoie un SMS : du crédit est consommé)')); bd.appendChild(lab);
+      bd.appendChild(el('p', null, 'L’interrupteur « 🤖 Assistant virtuel » est en haut de cet onglet : activé, l’assistant répond aux SMS reçus et aux appels manqués et continue la conversation ; désactivé, il ne répond plus à personne.'));
       var ti = el('input'); ti.type = 'text'; ti.placeholder = 'Tester : écrivez un SMS reçu'; ti.style.cssText = 'width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #B8DCEC;border-radius:8px;font-size:15px';
       var tbn = el('button', null, 'Tester la réponse SMS'); tbn.style.marginTop = '6px'; var tout = el('div', 'sb-d'); tout.style.marginTop = '8px';
       tbn.onclick = function () { try { tout.textContent = X.botTest(ti.value) || '(aucune réponse)'; } catch (e) { tout.textContent = 'Erreur de test'; } };
@@ -2517,14 +2558,44 @@ function greetInto(c) {
   E(c, 'g', isDayHour(hr) ? DATA.pools.greet_day : DATA.pools.greet_eve).forEach(function (t) { bubble(t); });
   bubble(E(c, 'hq', DATA.pools.help_q)[0]); chips(MENU);
 }
+/* ---- Interrupteur de l'assistant virtuel (en haut de l'onglet Assistant) ---- */
+var SW = { paint: null };
+function assistantSwitch() {
+  var X = nat();
+  if (!X || typeof X.botSmsGet !== 'function' || typeof X.botSmsSet !== 'function') return null;
+  var card = el('div', 'sb-sw'), row = el('label', 'sb-sw-row'), cb = el('input'), tx = el('span', null, '🤖 Assistant virtuel : répondre aux SMS et aux appels manqués');
+  var st = el('div', 'sb-sw-s'), pb = el('button', 'sb-sw-p', '🔓 Autoriser les SMS et les appels'); cb.type = 'checkbox';
+  row.appendChild(cb); row.appendChild(tx); card.appendChild(row); card.appendChild(st); card.appendChild(pb);
+  var paint = function () {
+    var on = false; try { on = !!X.botSmsGet(); } catch (e) {}
+    var perm = true; if (typeof X.assistantPerm === 'function') { try { perm = !!X.assistantPerm(false); } catch (e) { perm = true; } }
+    cb.checked = on; card.className = 'sb-sw' + (on ? ' on' : '');
+    if (!on) st.textContent = '⏸ DÉSACTIVÉ : l’assistant ne répond à aucun SMS reçu ni à aucun appel non répondu.';
+    else if (!perm) st.textContent = '⚠ ACTIVÉ, mais il manque des autorisations (SMS, téléphone, journal d’appels) : touchez le bouton ci-dessous.';
+    else st.textContent = '✅ ACTIVÉ : il répond à toute personne qui vous écrit par SMS. Après un appel non répondu, il envoie le premier message, puis continue la conversation si la personne répond. Chaque réponse est un vrai SMS (du crédit est consommé). Indépendant des réponses automatiques et du robot d’envoi.';
+    pb.style.display = (on && !perm) ? 'inline-block' : 'none';
+  };
+  cb.onchange = function () {
+    try { X.botSmsSet(cb.checked); } catch (e) {}
+    if (cb.checked && typeof X.assistantPerm === 'function') { try { X.assistantPerm(true); } catch (e) {} }
+    paint(); try { if (typeof paintList === 'function' && CV.body && !CV.tail) paintList(true); } catch (e) {}
+  };
+  pb.onclick = function () { try { X.assistantPerm(true); } catch (e) {} setTimeout(paint, 1500); };
+  SW.paint = paint; paint();
+  return card;
+}
 function buildEmbed(host) {
   EMB = true; UI.title = el('b'); UI.seg = {};
   var root = el('div', 'sb-emb'), seg = el('div', 'sb-seg'), box = el('div', 'sb-box');
   var segs = [['chat', '💬 Discussion'], ['instr', '⚙ Instructions'], ['cons', '✍ Consignes'], ['dos', '📁 Dossiers'], ['learn', '🧠 À apprendre'], ['brain', '🎓 Cours détaillés']];
   if (natConv()) segs.unshift(['conv', '📨 Conversations']);
+  if (natGen()) segs.splice(natConv() ? 1 : 0, 0, ['gen', '🧬 Génome']);
   segs.forEach(function (t) {
     var b = el('button', t[0] === 'chat' ? 'on' : '', t[1]); b.setAttribute('data-v', t[0]); b.onclick = function () { showView(t[0]); }; seg.appendChild(b); UI.seg[t[0]] = { b: b };
   });
+  /* raccourci vers l'onglet « Vocal & Son » */
+  var vb = el('button', '', '🎙️ Vocal & Son'); vb.onclick = function () { var t = D.querySelector('[data-tab="vocal"]'); if (t) { t.click(); t.scrollIntoView({ block: 'center', inline: 'center' }); } };
+  seg.insertBefore(vb, seg.firstChild);
   var hd = el('div', 'sb-eh'), hav = el('div', 'sb-av', 'S'), htt = el('div', 'sb-t'), hst = el('span');
   htt.appendChild(el('b', null, 'Assistant SHAMAN')); hst.appendChild(el('i', 'sb-dot')); hst.appendChild(D.createTextNode('En ligne · répond tout de suite')); htt.appendChild(hst);
   UI.vx = el('button'); UI.vx.onclick = toggleVox;
@@ -2539,6 +2610,7 @@ function buildEmbed(host) {
   var main = el('div', 'sb-main'); main.appendChild(UI.m); main.appendChild(UI.c); main.appendChild(f); main.appendChild(UI.a);
   box.appendChild(hd); box.appendChild(main);
   UI.box = box;
+  var swc = assistantSwitch(); if (swc) root.appendChild(swc);
   root.appendChild(seg); root.appendChild(box); host.appendChild(root);
   var go = function () { var v = UI.in.value.trim(); if (v) { UI.in.value = ''; say(v); } };
   sd.onclick = go; UI.in.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
@@ -2546,7 +2618,7 @@ function buildEmbed(host) {
   if (c.hist.length) c.hist.slice(-12).forEach(function (h) { bubble(h.t, h.r === 'u'); }); else greetInto(c);
   refreshSeg();
   var tb = D.querySelector('[data-tab="assistant"]');
-  if (tb) tb.addEventListener('click', function () { setTimeout(function () { UI.m.scrollTop = UI.m.scrollHeight; refreshSeg(); }, 60); });
+  if (tb) tb.addEventListener('click', function () { setTimeout(function () { UI.m.scrollTop = UI.m.scrollHeight; refreshSeg(); if (SW.paint) SW.paint(); }, 60); });
   D.querySelectorAll('.tab-btn').forEach(function (bt) { bt.addEventListener('click', function () { D.body.classList.toggle('sb-on', bt.getAttribute('data-tab') === 'assistant'); if (bt.getAttribute('data-tab') !== 'assistant') { voxStop(); setFull(false); } }); });
   paintVox(); try { var vX = nat(); if (vX && typeof vX.ttsStatus === 'function') vX.ttsStatus(); } catch (e) {}
   D.addEventListener('visibilitychange', function () { if (D.hidden) voxStop(); });
@@ -2557,6 +2629,172 @@ function buildEmbed(host) {
 /* ---- onglet « Conversations » : ce que le chatbot a dit à chaque numéro, et possibilité de répondre soi-même ---- */
 var CV = { A: null, body: null, tail: null, sig: '', timer: null, inp: null, msgs: null, title: null, tg: null, state: null, err: null, errT: null, bot: true, busy: false, blk: null, num: '', forceBlk: false };
 function natConv() { var X = nat(); return X && typeof X.chatList === 'function' ? X : null; }
+/* ---- onglet « 🧬 Génome » : la couleur cumulée de chaque interlocuteur, remise à jour toutes les 3 secondes ---- */
+var GN = { A: null, body: null, sig: '', timer: null, clockT: null, clock: null, open: {}, names: {}, namesT: 0, sel: null, det: true, journal: [], prev: {}, seeded: false };
+function natGen() { var X = nat(); return X && typeof X.genomeList === 'function' ? X : null; }
+function genStart() { convStop(); if (UI.box) UI.box.classList.add('sb-tall'); GN.timer = setInterval(genTick, 3000); GN.clockT = setInterval(genHorloge, 1000); }
+function genTick() { if (!GN.A || !GN.A.offsetParent) return; genPaint(false); }
+function genRoot(A) {
+  GN.A = A; A.textContent = ''; A.classList.add('on'); GN.sig = '';
+  if (!natGen()) {
+    var bd0 = el('div', 'bd'); bd0.appendChild(el('p', null, 'Cette fonction est disponible dans l’application Android SHAMAN SMS.')); A.appendChild(bd0); return;
+  }
+  GN.body = el('div', 'bd'); A.appendChild(GN.body);
+  genStart(); genPaint(true);
+}
+function genNames(X) {
+  if (GN.names && Date.now() - GN.namesT < 30000) return GN.names;
+  var m = {};
+  if (typeof X.chatList === 'function') {
+    try { pj(X.chatList() || '[]', []).forEach(function (r) { if (r && r.tail) m[r.tail] = { name: r.name || '', num: r.num || '' }; }); } catch (e) {}
+  }
+  GN.names = m; GN.namesT = Date.now(); return m;
+}
+function f2(x) { return (Number(x) || 0).toFixed(2).replace('.', ','); }
+function d2(x) { return (Number(x) || 0).toFixed(2); }
+function hms(d) { d = d || new Date(); return two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()); }
+function genHorloge() {
+  if (!GN.clock || !GN.A || !GN.A.offsetParent) return;
+  var d = new Date(), j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var m = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  GN.clock.textContent = '🕒 ' + j[d.getUTCDay()].charAt(0).toUpperCase() + j[d.getUTCDay()].slice(1) + ' ' + d.getUTCDate() + ' ' + m[d.getUTCMonth()] + ' ' + d.getUTCFullYear() +
+    ' — ' + two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + ':' + two(d.getUTCSeconds()) + ' (heure d’Abidjan)';
+}
+function genNom(g, nm) { return g.cle === '00000000' ? '🧪 Conversation de test' : ((nm && nm.name) || (nm && nm.num) || ('…' + g.cle)); }
+/* gènes signés (-1 à +1) fournis par l'appli ; avec une ancienne version de l'appli, on les déduit des jauges (0 à 1) */
+function genAdn(g) {
+  if (g.adn && g.adn.length) return g.adn;
+  return (g.jauges || []).map(function (j) { return { n: j.n, v: 2 * (j.v || 0) - 1, t: j.t || '' }; });
+}
+/* journal des mutations : une ligne à chaque SMS reçu qui fait bouger le génome (comparaison entre deux lectures) */
+function genSuivre(rows, names) {
+  var h = hms(), seed = 0;
+  rows.forEach(function (g) {
+    var nom = genNom(g, names[g.cle]), avant = GN.prev[g.cle], adn = genAdn(g);
+    if (!avant) {
+      if (!GN.seeded) { if (seed++ < 5) GN.journal.push(h + ' · Génome lu : ' + nom + ', génération ' + g.messages + (g.dernier ? ' (dernier SMS ' + shortT(g.dernier) + ')' : '') + '.'); }
+      else GN.journal.push(h + ' · Mutation : nouvel interlocuteur ' + nom + ', génération ' + g.messages + '.');
+    } else if (g.messages > avant.m) {
+      var ch = [];
+      adn.forEach(function (a) { var o = avant.v[a.n]; if (o != null && Math.abs(a.v - o) >= 0.005) ch.push({ d: Math.abs(a.v - o), t: a.n + ' ' + d2(o) + ' → ' + d2(a.v) }); });
+      ch.sort(function (x, y) { return y.d - x.d; });
+      GN.journal.push(h + ' · Mutation : génération ' + g.messages + ', ' + nom + (ch.length
+        ? ' — ' + ch.slice(0, 4).map(function (c) { return c.t; }).join(' ; ') + (ch.length > 4 ? ' ; +' + (ch.length - 4) + ' autre(s)' : '')
+        : ' — aucun gène ne bouge (SMS dans la même couleur).'));
+    } else if ((g.reponses | 0) > avant.r) {
+      GN.journal.push(h + ' · Fusion : ' + nom + ', réponse n°' + (g.reponses | 0) + ' de l’assistant mesurée.');
+    }
+    var v = {}; adn.forEach(function (a) { v[a.n] = a.v; });
+    GN.prev[g.cle] = { m: g.messages, r: g.reponses | 0, v: v };
+  });
+  GN.seeded = true;
+  while (GN.journal.length > 40) GN.journal.shift();
+}
+function genPaint(force) {
+  var X = natGen(); if (!X || !GN.body) return;
+  var raw = '[]'; try { raw = X.genomeList() || '[]'; } catch (e) {}
+  var names = genNames(X), rows = pj(raw, []);
+  genSuivre(rows, names);
+  var sig = raw + '|' + (GN.sel || '') + '|' + Object.keys(names).length + '|' + GN.journal.length;
+  if (!force && sig === GN.sig) return;
+  GN.sig = sig;
+  var bd = GN.body, keep = bd.scrollTop, g = null, i;
+  bd.textContent = '';
+  for (i = 0; i < rows.length; i++) { if (rows[i].cle === GN.sel) g = rows[i]; }
+  if (!g && rows.length) { g = rows[0]; GN.sel = g.cle; }
+
+  bd.appendChild(el('p', 'cv-hint', 'Le génome est l’ADN de conversation de chaque interlocuteur : sa façon d’écrire, son ton, ses sujets, ce qui se joue pour lui. Chaque barre est un gène entre −1 et +1 (vert : tendance positive, rouge : tendance inverse). Il se met à jour dès qu’un SMS arrive, et l’assistant s’en sert pour que ses réponses prennent la même couleur, comme un caméléon.'));
+
+  /* carte 1 : état en direct */
+  var c1 = el('div', 'gn2-card');
+  c1.appendChild(el('div', 'gn2-eyebrow', '🧬 Génome conversationnel'));
+  if (!g) {
+    c1.appendChild(el('div', 'gn2-big', 'Aucun génome pour le moment'));
+    c1.appendChild(el('div', 'gn2-dim', 'Il se forme dès le premier SMS reçu (le bouton « Tester » de l’assistant en crée aussi un).'));
+  } else {
+    c1.appendChild(el('div', 'gn2-big', 'Dernier SMS reçu : ' + genNom(rows[0], names[rows[0].cle]) + (rows[0].dernier ? ' — ' + shortT(rows[0].dernier) : '')));
+    GN.clock = el('div', 'gn2-line'); c1.appendChild(GN.clock); genHorloge();
+    c1.appendChild(el('div', 'gn2-line', '✅ Mis à jour en direct : chaque SMS reçu modifie le génome tout de suite'));
+    var total = 0; rows.forEach(function (r) { total += (r.messages | 0); });
+    c1.appendChild(el('div', 'gn2-line', total + ' SMS lu(s) · ' + rows.length + ' interlocuteur(s) · génération ' + g.messages));
+  }
+  bd.appendChild(c1);
+
+  /* carte 2 : gènes, comme « Génomes et mutations » du moteur jumeau */
+  var c2 = el('details', 'gn2-card'), sm = el('summary', null, '🧬 Génomes et mutations');
+  c2.open = GN.det !== false; c2.ontoggle = function () { GN.det = c2.open; };
+  c2.appendChild(sm);
+  if (rows.length > 1) {
+    var chips = el('div', 'gn2-chips');
+    rows.slice(0, 12).forEach(function (r) {
+      var b = el('button', 'gn2-chip' + (r.cle === GN.sel ? ' on' : ''), genNom(r, names[r.cle]));
+      b.onclick = function () { GN.sel = r.cle; genPaint(true); }; chips.appendChild(b);
+    });
+    c2.appendChild(chips);
+  }
+  if (!g) {
+    c2.appendChild(el('div', 'gn2-dim', 'Aucun génome pour l’instant.'));
+  } else {
+    var adn = genAdn(g), fus = null;
+    adn.forEach(function (a) { if (/^Fusion/.test(a.n)) fus = a; });
+    var hd = el('div', 'gn2-line'), hb = el('b', null, 'Génome de ' + genNom(g, names[g.cle]));
+    hd.appendChild(hb);
+    hd.appendChild(D.createTextNode(' (génération ' + g.messages + (g.dernier ? ', dernier SMS ' + shortT(g.dernier) : '') + (fus ? ', fusion de l’assistant ' + f2(fus.v) : '') + ')'));
+    c2.appendChild(hd);
+    if (g.fil) c2.appendChild(el('div', 'gn2-dim', g.fil));
+    adn.forEach(function (a) {
+      var row = el('div', 'gn2-gene'), tr = el('div', 'gn2-track'), fl = el('div', 'gn2-fill');
+      row.appendChild(D.createTextNode(a.n + ' : ')); row.appendChild(el('b', null, f2(a.v)));
+      if (a.t) row.appendChild(el('small', null, ' · ' + a.t));
+      fl.style.width = Math.min(100, Math.abs(a.v) * 100) + '%'; fl.style.background = a.v >= 0 ? '#2E9E5B' : '#D9534F';
+      tr.appendChild(fl); row.appendChild(tr); c2.appendChild(row);
+    });
+    var now = Date.now(), recents = 0; rows.forEach(function (r) { if (r.dernier && now - r.dernier < 3600000) recents++; });
+    c2.appendChild(el('div', 'gn2-dim', 'Population : ' + rows.length + ' génome(s) · ' + recents + ' mis à jour dans la dernière heure.'));
+  }
+  var bt = el('div', 'gn2-btns'), b1 = el('button', 'gn2-btn', 'Actualiser maintenant');
+  b1.onclick = function () { GN.names = null; genPaint(true); try { flash('Génomes relus.'); } catch (e) {} };
+  bt.appendChild(b1);
+  if (typeof X.genomeReset === 'function') {
+    var b2 = el('button', 'gn2-btn', 'Repartir de zéro');
+    b2.onclick = function () {
+      if (!W.confirm('Effacer le génome de tous les interlocuteurs ? Chaque génome se reformera au fil des prochains SMS reçus. Les conversations elles-mêmes ne sont pas touchées.')) return;
+      var ok = false; try { ok = !!X.genomeReset(); } catch (e) {}
+      GN.prev = {}; GN.sel = null; GN.seeded = false;
+      GN.journal = [hms() + ' · ' + (ok ? 'Génomes effacés : on repart de zéro.' : 'Effacement impossible pour le moment.')];
+      genPaint(true);
+    };
+    bt.appendChild(b2);
+  }
+  c2.appendChild(bt);
+  if (GN.journal.length) c2.appendChild(el('div', 'gn2-log', GN.journal.slice().reverse().slice(0, 12).join('\n')));
+  bd.appendChild(c2);
+
+  /* carte 3 : détail de la personne choisie (couleur du dernier SMS, adaptation de l'assistant) */
+  if (g) {
+    var c3 = el('div', 'gn2-card'); c3.appendChild(el('div', 'gn2-eyebrow', '🦎 ' + genNom(g, names[g.cle])));
+    var dt = genDetail(g); dt.style.borderTop = 'none'; dt.style.marginTop = '0'; dt.style.paddingTop = '0';
+    c3.appendChild(dt); bd.appendChild(c3);
+  }
+  bd.scrollTop = keep;
+}
+function genBloc(titre, paires) {
+  var b = el('div', 'gn-bloc'); b.appendChild(el('h4', null, titre));
+  (paires || []).forEach(function (p) { var r = el('div', 'gn-l'); r.appendChild(el('span', 'gn-k', p[0])); r.appendChild(el('span', 'gn-v', p[1])); b.appendChild(r); });
+  return b;
+}
+function genIcon(t) { return t === 'Forme' ? '✍' : t === 'Ton et langage' ? '🗣' : t === 'Fond' ? '🧭' : t === 'Contexte' ? '📍' : '🧬'; }
+function genDetail(g) {
+  var d = el('div', 'gn-det');
+  if (g.couleur && g.couleur.length) d.appendChild(genBloc('🎨 Couleur du dernier SMS', g.couleur));
+  (g.genes || []).forEach(function (ge) { d.appendChild(genBloc(genIcon(ge.t) + ' ' + ge.t, ge.l)); });
+  if (g.adaptation && g.adaptation.length) {
+    var b = el('div', 'gn-bloc'), ul = el('ul'); b.appendChild(el('h4', null, '🦎 Comment l’assistant s’adapte'));
+    g.adaptation.forEach(function (t) { ul.appendChild(el('li', null, t)); }); b.appendChild(ul); d.appendChild(b);
+  }
+  d.appendChild(el('div', 'gn-foot', (g.premier ? 'Depuis le ' + dayLabel(g.premier) + ' · ' : '') + (g.reponses | 0) + ' réponse(s) de l’assistant mesurée(s)'));
+  return d;
+}
 function pj(t, d) { try { return JSON.parse(t); } catch (e) { return d; } }
 function two(n) { return (n < 10 ? '0' : '') + n; }
 function hhmm(t) { var d = new Date(t); return two(d.getHours()) + ':' + two(d.getMinutes()); }
@@ -2578,7 +2816,7 @@ function cvBind(b, t) {
   b.setAttribute('role', 'button'); b.title = 'Toucher pour écouter';
   b.onclick = function () { spk(b); if (!voxSay(t, false)) flash('La voix n’est pas disponible sur ce téléphone. Vérifiez les réglages « Synthèse vocale » d’Android.'); };
 }
-function convStop() { if (CV.timer) { clearInterval(CV.timer); CV.timer = null; } if (UI.box) UI.box.classList.remove('sb-tall'); }
+function convStop() { if (CV.timer) { clearInterval(CV.timer); CV.timer = null; } if (GN.timer) { clearInterval(GN.timer); GN.timer = null; } if (GN.clockT) { clearInterval(GN.clockT); GN.clockT = null; } if (UI.box) UI.box.classList.remove('sb-tall'); }
 function convStart() { convStop(); if (UI.box) UI.box.classList.add('sb-tall'); CV.timer = setInterval(convTick, 3000); }
 function convTick() {
   if (!CV.A || !CV.A.offsetParent) return;
@@ -2606,7 +2844,7 @@ function paintList(force) {
   bd.textContent = '';
   bd.appendChild(el('p', 'cv-hint', 'Voici ce que le chatbot a échangé avec chaque numéro. Touchez une conversation pour la lire, écrire vous-même ou mettre le chatbot en pause pour ce numéro.'));
   var on = false; try { on = !!X.botSmsGet(); } catch (e) {}
-  if (!on) bd.appendChild(el('div', 'cv-warn', '⚠ Le chatbot ne répond pas encore aux SMS. Cochez « Répondre aux SMS reçus et aux appels manqués avec l’assistant » dans ⚙ Instructions.'));
+  if (!on) bd.appendChild(el('div', 'cv-warn', '⚠ L’assistant est désactivé : il ne répond ni aux SMS ni aux appels manqués. Activez l’interrupteur « 🤖 Assistant virtuel » en haut de cet onglet.'));
   if (!rows.length) { bd.appendChild(el('p', 'cv-hint', 'Aucune conversation pour le moment. Elles apparaissent dès que le chatbot répond à un SMS ou à un appel manqué.')); return; }
   rows.forEach(function (r) {
     var c = el('div', 'cv-row' + (r.unread > 0 ? ' unread' : '')), top = el('div', 'cv-top');
