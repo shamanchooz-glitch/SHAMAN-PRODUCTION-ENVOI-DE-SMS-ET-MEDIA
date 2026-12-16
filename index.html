@@ -315,6 +315,7 @@
     <button class="tab-btn" data-tab="vocal">🎙️ Vocal &amp; Son</button>
     <button class="tab-btn" data-tab="crash">✈️ École Crash</button>
     <button class="tab-btn" data-tab="fusee">🚀 Fusée École</button>
+    <button class="tab-btn" data-tab="trader">📈 Trader CI</button>
     <button class="tab-btn" data-tab="bases">Bases SMS</button>
     <button class="tab-btn" data-tab="generator">🔢 Générateur</button>
     <button class="tab-btn" data-tab="moteur2026">🎰 Moteur Loto 2026</button>
@@ -784,7 +785,16 @@
 
     <div class="card">
       <h2>🤖 Les combinaisons du robot</h2>
+      <button class="btn btn-primary" id="bcActuCoupons" type="button" style="width:100%;">🔄 Actualiser les coupons en temps réel à la date et heure exactes d’Abidjan</button>
+      <div id="bcActuCouponsEtat" class="dim" style="font-size:12.5px;margin:6px 0 10px;white-space:pre-line;">Touche le bouton : l’heure est recalée sur Betclic, les cotes de Betclic CI, les stats et les actualités du monde sont relues, puis les coupons sont refaits.</div>
       <div id="bcCombos"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Forme, blessures et actualités</h2>
+      <div id="bcInfosEtat" class="dim" style="font-size:12.5px;">En attente des matchs Betclic CI.</div>
+      <button class="btn btn-secondary btn-small" id="bcInfosBtn" type="button" style="width:100%;margin-top:8px;">🔄 Actualiser</button>
+      <div id="bcInfosListe" style="font-size:13px;"></div>
     </div>
 
     <div class="card" id="bcStatsCarte">
@@ -1105,6 +1115,7 @@
   <div class="tabpanel" id="tab-vocal"></div>
   <div class="tabpanel" id="tab-crash"></div>
   <div class="tabpanel" id="tab-fusee"></div>
+  <div class="tabpanel" id="tab-trader"></div>
 
   <div class="tabpanel" id="tab-calls">
     <div class="card" id="crMainCard">
@@ -2809,7 +2820,7 @@ smsBody.addEventListener('input', () => {
    sans ouvrir l'appli SMS, avec choix automatique de la SIM. */
 const NATIVE = !!window.ShamanNative;
 /* Version affichée : celle de l'APK installé (versionName) ; hors APK (page web), version de ces fichiers. */
-const APP_VERSION = (function(){ try{ const v = window.ShamanNative && ShamanNative.appVersion && ShamanNative.appVersion(); if(v) return String(v); }catch(e){} return '1.87'; })();
+const APP_VERSION = (function(){ try{ const v = window.ShamanNative && ShamanNative.appVersion && ShamanNative.appVersion(); if(v) return String(v); }catch(e){} return '1.60'; })();
 const nativeCbs = {};
 window.onShamanSms = function(json){
   try{ const e = JSON.parse(json); const cb = nativeCbs[e.id]; if(cb) cb(e); if(e.type === 'done') delete nativeCbs[e.id]; }catch(err){}
@@ -8894,6 +8905,9 @@ window.ProchainCommun = (function(){
       etapes: ['Lis la leçon 1.', 'Mise de l’argent fictif et encaisse avant le départ.'], savoir: ['Argent fictif uniquement. Aucune stratégie ne bat le jeu réel.'], mots: 'crash aviator jetx avion simulateur robot ecole lecon strategie' },
     fusee: { groupe: 'paris', sert: 'S’entraîner avec deux mises, l’encaissement et le jeu automatiques, en argent fictif.',
       etapes: ['Lis la leçon 1.', 'Touche « MISE », puis « ENCAISSER » avant le départ.'], savoir: ['Argent fictif uniquement. Aucune stratégie ne bat le jeu réel.'], mots: 'fusee crash avion simulateur ecole lecon mise' },
+    trader: { groupe: 'paris', sert: 'T’entraîner au trading avec de l’argent fictif : actions BRVM, forex, crypto et matières, recharge Wave simulée, robot, leçons et quiz.',
+      etapes: ['Lis la leçon 1, puis ouvre un petit achat avec un stop-loss.', 'Lis le coach en direct, puis ferme ton trade.', 'Active le robot, compare-le au robot Hasard et passe le quiz.'],
+      savoir: ['Argent fictif et cours simulés : aucun lien avec Wave, la BRVM ou un courtier.', 'Le marché ne tourne que pendant que l’onglet est ouvert.'], mots: 'trader trading bourse brvm forex crypto cacao wave recharge simulateur robot ecole lecon stop levier' },
     assistant: { groupe: 'auto', sert: 'Discuter avec tes visiteurs, préparer leurs dossiers et apprendre ce que tu lui enseignes.',
       etapes: ['Ouvre « ⚙ Instructions » pour lui dire ce qu’il doit savoir sur ton agence.', 'Pose-lui une question comme le ferait un visiteur, pour voir sa réponse.', 'Complète ses instructions quand une réponse doit être améliorée.'],
       savoir: ['Plus tes instructions sont précises, plus ses réponses collent à ton agence.'], mots: 'assistant chatbot conversation visiteur dossier instructions agence' },
@@ -9102,7 +9116,8 @@ window.ProchainCommun = (function(){
   const ALIAS = { internazionale: 'inter', 'inter milan': 'inter', 'man utd': 'manchester united', 'manchester utd': 'manchester united', 'man city': 'manchester city',
     'paris sg': 'paris saint germain', psg: 'paris saint germain', spurs: 'tottenham', 'tottenham hotspur': 'tottenham', 'atletico madrid': 'atletico', 'atl madrid': 'atletico',
     'bayern munich': 'bayern', 'bayern munchen': 'bayern', 'borussia dortmund': 'dortmund', 'bor dortmund': 'dortmund', 'bayer leverkusen': 'leverkusen', wolves: 'wolverhampton',
-    'newcastle united': 'newcastle', 'west ham united': 'west ham', 'brighton and hove albion': 'brighton', 'real betis': 'betis', 'athletic club': 'athletic bilbao' };
+    'newcastle united': 'newcastle', 'west ham united': 'west ham', 'brighton and hove albion': 'brighton', 'real betis': 'betis', 'athletic club': 'athletic bilbao',
+    'kuopio ps': 'kups', 'kuopion ps': 'kups', 'kuopion palloseura': 'kups' };
   const MOTS_VIDES = new Set(['fc', 'ac', 'as', 'cf', 'sc', 'afc', 'ssc', 'us', 'ud', 'cd', 'fk', 'sk', 'ca', 'sv', 'vfl', 'vfb', 'tsg', 'rb', 'calcio', 'club', 'de', 'la', 'le', 'the', 'og', 'os']);
   function normEquipe(nom){
     let s = sansAccent(nom).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -9314,7 +9329,7 @@ window.ProchainCommun = (function(){
     return code === '1' ? m.dom + ' gagne' : code === '2' ? m.ext + ' gagne' : 'Match nul';
   }
   // histo : [{t, cotes:[...]}] lectures précédentes de CE match ; actus : { clé équipe normalisée : { pct, note, t } }
-  function analyserMatch(m, histo, actus, maintenant){
+  function analyserMatch(m, histo, actus, maintenant, st){
     const now = maintenant || Date.now();
     const n = m.issues.length;
     const cotesJeu = m.betclic ? m.betclic : (m.marche ? m.marche.meilleur : null);
@@ -9344,9 +9359,17 @@ window.ProchainCommun = (function(){
       f[iDom] *= (1 + eDom / 100) * (1 - eExt / 200); f[iExt] *= (1 + eExt / 100) * (1 - eDom / 200);
       p = normaliser(f); notes.push('actualité prise en compte');
     }
+    // forme, bilan et absences (shaman-stats.js) : ajustement limité ; « contre » écarte un choix que les stats contredisent
+    const p0 = p.slice();      // chances avant les stats : sert à repérer un choix que les stats contredisent
+    if(st){
+      if(st.pm && st.pm.length === n && st.w > 0){     // modèle de buts (football) mélangé aux cotes, en logarithmes, avec un poids limité
+        p = normaliser(p.map((x, i) => Math.exp((1 - st.w) * Math.log(Math.max(x, 1e-9)) + st.w * Math.log(Math.max(st.pm[i], 1e-9)))));
+        notes.push('buts, forme, absences et actualités pris en compte');
+      } else { const f = p.slice(); f[0] *= Math.exp(st.a); f[n - 1] *= Math.exp(-st.a); p = normaliser(f); notes.push('forme et absences prises en compte'); }
+    }
     const issues = m.issues.map((code, i) => {
       const cote = cotesJeu[i];
-      return { mid: m.id, code: code, label: libelleIssue(m, i), cote: cote, p: p[i], edge: p[i] * cote - 1, indicatif: !m.betclic, mouvement: mouvement[i] };
+      return { mid: m.id, code: code, label: libelleIssue(m, i), cote: cote, p: p[i], edge: p[i] * cote - 1, contre: !!st && ((code === '1' && st.s < -0.25) || (code === '2' && st.s > 0.25) || (code === '1' && !!st.alD) || (code === '2' && !!st.alE) || (!!st.pm && st.pm.length === n && st.w > 0 && st.pm[i] < 0.75 * p0[i] && st.pm[i] < p0[i] - 0.04)), indicatif: !m.betclic, mouvement: mouvement[i] };
     });
     const fiabilite = m.marche ? (m.marche.nb >= 4 && m.marche.ecart < 0.04 ? 'bonne' : 'moyenne') : 'faible';
     return { id: m.id, dom: m.dom, ext: m.ext, ligue: m.ligue, sport: m.sport, debut: m.debut, maj: m.maj || null, live: m.live, minute: m.minute, score: m.score, indicatif: !m.betclic,
@@ -9388,6 +9411,8 @@ window.ProchainCommun = (function(){
     // s'il reste assez de paris à bonne cote sur au moins 3 matchs, on travaille seulement avec eux ; sinon on garde tout (jamais de liste vide)
     const bonnes = tout.filter(s => s.cote >= COTE_MIN_JAMBE && s.cote <= COTE_MAX_JAMBE);
     if(bonnes.length >= 6 && new Set(bonnes.map(s => s.mid)).size >= 3){ tout.length = 0; bonnes.forEach(s => tout.push(s)); }
+    const sans = tout.filter(s => !s.contre);
+    if(sans.length >= 6 && new Set(sans.map(s => s.mid)).size >= 3){ tout.length = 0; sans.forEach(s => tout.push(s)); }
     // on garde les plus probables ET les plus rentables, pour limiter le nombre de combinaisons à étudier
     const parP = parSport(tout.slice().sort((x, y) => y.p - x.p), 12), parEV = tout.slice().sort((x, y) => y.p * y.cote - x.p * x.cote).slice(0, 12);
     const vus = new Set(), gardees = [];
@@ -9517,7 +9542,7 @@ window.ProchainCommun = (function(){
   function robot(entrees){
     const e = Object.assign({ betclic: [], marche: [], histo: {}, actus: {}, mise: 1000, objectif: null, maintenant: Date.now() }, entrees || {});
     const fus = fusionner(e.betclic, e.marche);
-    const analyses = fus.map(m => analyserMatch(m, e.histo[m.id], e.actus, e.maintenant)).filter(Boolean);
+    const analyses = fus.map(m => analyserMatch(m, e.histo[m.id], e.actus, e.maintenant, (e.stats || {})[m.id])).filter(Boolean);
     const g = genererCombinaisons(analyses, e.mise, { maintenant: e.maintenant });
     const port = repartir(g.combos, analyses, e.mise);
     let objectif = null; try{ objectif = genererObjectif(analyses, e.mise, e.objectif, e.maintenant); }catch(err){ objectif = null; }
@@ -9923,7 +9948,8 @@ window.ProchainCommun = (function(){
     dernierCalcul = tempsAbj();
     try{
       erreurCalc = ''; const lb = lesBetclic();
-      dernier = R.robot({ betclic: lb, marche: etat.marche.filter(m => (!m.debut || m.debut > tempsAbj() - 3 * 3600000) && (etat.ciSeul === false || lb.some(b => R.memeEquipe(b.dom, m.dom) && R.memeEquipe(b.ext, m.ext) || R.memeEquipe(b.dom, m.ext) && R.memeEquipe(b.ext, m.dom)))), histo: etat.histo, actus: etat.actus, mise: etat.mise, objectif: objectifSaisi(), maintenant: tempsAbj() });
+      dernier = R.robot({ betclic: lb, marche: etat.marche.filter(m => (!m.debut || m.debut > tempsAbj() - 3 * 3600000) && (etat.ciSeul === false || lb.some(b => R.memeEquipe(b.dom, m.dom) && R.memeEquipe(b.ext, m.ext) || R.memeEquipe(b.dom, m.ext) && R.memeEquipe(b.ext, m.dom)))), histo: etat.histo, actus: etat.actus, mise: etat.mise, objectif: objectifSaisi(), maintenant: tempsAbj(), stats: window.BetclicStats ? window.BetclicStats.pour() : {} });
+      if(window.BetclicStats) window.BetclicStats.suivre(dernier);
     }catch(e){ dernier = null; erreurCalc = String((e && e.message) || e); }
     dessiner();
   }
@@ -9956,14 +9982,14 @@ window.ProchainCommun = (function(){
     } else {
       if(o.indicatif) z.appendChild(h('div', { class: 'hint', text: 'ℹ️ Ces cotes viennent du marché (autres bookmakers), pas de Betclic : elles sont indicatives. Colle ou photographie les cotes Betclic pour travailler sur les vraies.' }));
       if(nbAuto){ const min = Math.max(0, Math.round((tempsAbj() - etat.marcheT) / 60000)); z.appendChild(h('div', { class: 'hint', text: '🔌 Cotes Betclic France lues à ' + heure(etat.marcheT) + ' (il y a ' + min + ' min) via The Odds API. Dates et heures : heure d’Abidjan. Avant de valider, vérifie sur ton appli Betclic que le match est proposé et que la cote n’a pas changé.' })); }
-      if(nbCI && o.combos.length) z.appendChild(h('div', { class: 'hint', text: '🤖 Coupons générés automatiquement à ' + heure(tempsAbj()) + ' (heure d’Abidjan) à partir des cotes lues sur Betclic CI (dernière lecture à ' + heure(window.BetclicJournal.derniere()) + '). Remis à jour chaque minute. Les matchs déjà commencés ou qui commencent dans moins de 5 minutes sont écartés. Avant de jouer, vérifie la cote dans ton appli Betclic CI.' }));
+      if(nbCI && o.combos.length) z.appendChild(h('div', { class: 'hint', text: '🤖 Coupons générés automatiquement à ' + heure(tempsAbj()) + ' (heure d’Abidjan) à partir des cotes lues sur Betclic CI (dernière lecture à ' + (window.BetclicJournal.derniere() ? heure(window.BetclicJournal.derniere()) : '—') + '). Remis à jour chaque minute. Les matchs déjà commencés ou qui commencent dans moins de 5 minutes sont écartés. Avant de jouer, vérifie la cote dans ton appli Betclic CI.' }));
       if(o.combos.length < 5) z.appendChild(h('div', { class: 'hint', text: 'Avec ' + o.analyses.length + ' match(s), seulement ' + o.combos.length + ' combinaison(s) différente(s) sont possibles. Ajoute d’autres matchs pour en avoir au moins 5.' }));
       z.appendChild(blocSurs());
       if(o.objectif) z.appendChild(blocObjectif(o));
       o.combos.forEach(c => {
         const el = carteCombo(c);
         if(etat.ciSeul !== false){ enVert(el); el.insertBefore(h('div', { text: '🟢 Cotes vérifiées Betclic CI' }), el.firstChild); }
-        el.appendChild(pastille(c.selections.map(s => ({ mid: midVerifie(s), debut: s.debut, cote: s.cote }))));
+        el.appendChild(pastille(c.selections.map(s => ({ mid: midVerifie(s), debut: s.debut, cote: s.cote })), texteCoupon(c)));
         z.appendChild(el);
       });
       if(etat.ciSeul !== false && !o.combos.length) z.appendChild(h('div', { class: 'hint', text: 'Pas encore assez de cotes vérifiées : lance la capture de Betclic CI.' }));
@@ -9990,7 +10016,8 @@ window.ProchainCommun = (function(){
     const legs = c.selections.map(s => h('div', { class: 'bcLeg' },
       h('div', { class: 'bcLegTitre' }, s.label, ' ', badges(s)),
       h('div', { class: 'bcLegSous' }, h('span', { class: 'bcQuand', text: '🗓 ' + quand(s.debut) }), ' · ' + s.match + (s.ligue ? ' · ' + s.ligue : '')),
-      h('div', { class: 'bcLegSous', text: 'cote ' + cote(s.cote) + ' · chance ' + pc(s.p) })));
+      h('div', { class: 'bcLegSous', text: 'cote ' + cote(s.cote) + ' · chance ' + pc(s.p) }),
+      window.BetclicStats ? h('div', { class: 'bcLegSous', style: 'white-space:pre-line;', text: window.BetclicStats.ligne(s.mid) }) : null));
     const ds = c.selections.map(s => s.debut).filter(Boolean).sort((x, y) => x - y);
     const duree = ds.length ? h('div', { class: 'bcLegSous', style: 'margin:0 0 6px;', text: ds.length > 1 && ds[0] !== ds[ds.length - 1] ? '⏱ Premier match : ' + quand(ds[0]) + ' · dernier : ' + quand(ds[ds.length - 1]) : '⏱ Match : ' + quand(ds[0]) }) : null;
     return h('div', { class: 'bcCombo' },
@@ -10020,7 +10047,7 @@ window.ProchainCommun = (function(){
   function cartePastillee(c){
     const el = carteCombo(c);
     if(etat.ciSeul !== false){ enVert(el); el.insertBefore(h('div', { text: '🟢 Cotes vérifiées Betclic CI' }), el.firstChild); }
-    el.appendChild(pastille(c.selections.map(s => ({ mid: midVerifie(s), debut: s.debut, cote: s.cote }))));
+    el.appendChild(pastille(c.selections.map(s => ({ mid: midVerifie(s), debut: s.debut, cote: s.cote })), texteCoupon(c)));
     return el;
   }
   /* ---------------- coupons prudents : 1 ou 2 matchs ---------------- */
@@ -10041,7 +10068,7 @@ window.ProchainCommun = (function(){
       if(!m || now - (m.lu || 0) > 600000) return;                    // cotes de plus de 10 min : écartées
       const p = prudentes(a); let k = 0; p.forEach((x, i) => { if(x > p[k]) k = i; });
       const s = a.issues[k];
-      if(p[k] < 0.65 || s.cote < 1.1 || s.mouvement <= -0.05) return;  // cote qui monte = signal défavorable
+      if(s.contre || p[k] < 0.65 || s.cote < 1.1 || s.mouvement <= -0.05) return;  // cote qui monte = signal défavorable
       picks.push({ mid: m.id, debut: a.debut, cote: s.cote, p: p[k], nom: a.dom + ' - ' + a.ext, choix: s.label, info: [a.sport, a.ligue].filter(Boolean).join(' · ') });
     });
     picks.sort((x, y) => y.p - x.p);
@@ -10062,7 +10089,7 @@ window.ProchainCommun = (function(){
       const lignes = c.legs.map(g => abj(g.debut) + ' (Abidjan)' + (g.info ? ' · ' + g.info : '') + '\n' + g.nom + ' → ' + g.choix + ' @ ' + g.cote.toFixed(2) + ' (' + Math.round(g.p * 100) + ' %)').join('\n');
       const texte = (c.legs.length === 1 ? 'SIMPLE' : 'DOUBLÉ') + ' · cote ' + O.toFixed(2) + ' · chance estimée ' + pc + ' % (perd environ ' + (100 - pc) + ' fois sur 100)\n' +
         lignes + '\nMise ' + F(etat.mise) + ' F → ' + F(etat.mise * O) + ' F si gagné';
-      const el = h('div', { style: 'white-space:pre-line;margin-bottom:10px;' }, h('div', { text: texte }), pastille(c.legs.map(g => ({ mid: g.mid, debut: g.debut, cote: g.cote }))));
+      const el = h('div', { style: 'white-space:pre-line;margin-bottom:10px;' }, h('div', { text: texte }), pastille(c.legs.map(g => ({ mid: g.mid, debut: g.debut, cote: g.cote })), texte));
       el.appendChild(h('button', { class: 'btn btn-secondary btn-small', type: 'button', text: '📋 Copier ce coupon', onclick: e => copyToClipboard(texte, e.target) }));
       z.appendChild(enVert(el));
     });
@@ -10162,7 +10189,7 @@ window.ProchainCommun = (function(){
       z.appendChild(h('div', { class: 'bcLegSous', style: 'font-weight:600;margin-top:10px;', text: '💎 Cotes les moins taxées (marge la plus basse, au moins 3 matchs)' }));
       st.basses.forEach(l => z.appendChild(h('div', { class: 'bcLigne' }, h('span', { text: l.sport + ' · ' + l.ligue + ' (' + l.n + ')' }), h('span', { class: 'bcFort', text: pcStat(l.marge, 1) }))));
     }
-    z.appendChild(h('div', { class: 'bcLegSous', style: 'margin-top:10px;', text: 'Ces chances viennent des cotes de Betclic CI, marge retirée : le robot n’a pas de statistiques d’équipes (forme, blessures) à part les actualités que tu déclares. Ce sont des estimations, jamais des certitudes. À chance égale, une marge plus basse laisse un meilleur retour attendu ; aucun coupon n’est sûr.' }));
+    z.appendChild(h('div', { class: 'bcLegSous', style: 'margin-top:10px;', text: 'Ces chances viennent des cotes de Betclic CI, marge retirée : la forme, les bilans et les absences trouvés ne les ajustent que légèrement. Ce sont des estimations, jamais des certitudes. À chance égale, une marge plus basse laisse un meilleur retour attendu ; aucun coupon n’est sûr.' }));
   }
 
   function dessinerMatchs(){
@@ -10268,6 +10295,7 @@ window.ProchainCommun = (function(){
     $('bcLigues').addEventListener('click', () => { etat.apiKey = $('bcCle').value.trim(); sauver(); chargerSports(false); });
     $('bcLiguesAuto').addEventListener('click', () => { toutRegler(true); connMessage('✅ Tout est coché : le robot prend lui-même les ligues qui ont des matchs bientôt.'); });
     $('bcActu').addEventListener('click', () => { etat.apiKey = $('bcCle').value.trim(); sauver(); actualiserMarche(false); });
+    $('bcActuCoupons').addEventListener('click', actualiserCoupons);
     const auto = $('bcAuto'); auto.value = String(etat.auto || 0);
     auto.addEventListener('change', () => { etat.auto = Number(auto.value) || 0; sauver(); });
     const zc = $('bcZero');
@@ -10317,8 +10345,72 @@ window.ProchainCommun = (function(){
     el.textContent = motif ? '❌ Ne pas jouer : ' + motif + '.' : ancien ? '⚠️ Cotes lues il y a ' + age + ' : vérifie-les sur Betclic avant de jouer (elles ont pu changer).' + detail : '✅ OK, ce coupon peut être utilisé.' + detail;
     el.style.color = motif || ancien ? '#ea580c' : '#16a34a';
   }
-  function pastille(legs){ const el = h('div', { class: 'bcCoupon' }); el.legs = legs; el.style.fontWeight = 'bold'; majCoupon(el); return el; }
-  setInterval(() => document.querySelectorAll('.bcCoupon').forEach(majCoupon), 30000);
+  /* ---------- valider un coupon en temps réel : revérifié à la seconde exacte (heure d'Abidjan), tamponné, copié ---------- */
+  const cleCoupon = legs => legs.map(g => (g.mid || '?') + '@' + Number(g.cote).toFixed(2)).join('|');
+  function valides(){
+    const v = etat.valides = (etat.valides && typeof etat.valides === 'object') ? etat.valides : {}, now = tempsAbj();
+    Object.keys(v).forEach(k => { if(!(v[k] && now - v[k].t < 12 * 3600000)) delete v[k]; });
+    return v;
+  }
+  function premierMatch(el){ let fin = Infinity; el.legs.forEach(g => { if(g.debut) fin = Math.min(fin, g.debut); }); return fin; }
+  function dessinerValidation(stamp, el, cle){
+    const v = valides()[cle]; if(!v){ stamp.textContent = ''; return; }
+    const now = tempsAbj(), fin = premierMatch(el), bon = el.textContent.indexOf('✅ OK') === 0 && fin - now > 300000;
+    stamp.style.color = bon ? '#16a34a' : '#ea580c';
+    stamp.textContent = bon
+      ? '✅ Validé à ' + hms(v.t) + ' (heure d’Abidjan) · premier coup d’envoi à ' + hms(fin) + '\nL’application ne place aucun pari : ouvre Betclic CI et saisis ces sélections.'
+      : '⚠️ Validé à ' + hms(v.t) + ', mais cette validation n’est plus bonne (' + (fin - now <= 300000 ? 'trop proche du coup d’envoi' : 'cotes à revérifier') + ') : touche « Actualiser les coupons ».';
+  }
+  function validerCoupon(el, stamp, cle, texte, bt){
+    majCoupon(el);                                  // revérification à cet instant précis
+    const now = tempsAbj(), t = el.textContent, fin = premierMatch(el);
+    if(t.indexOf('✅ OK') !== 0 || !(fin - now > 300000)){
+      stamp.style.color = '#dc2626';
+      stamp.textContent = '⛔ Non validé à ' + hms(now) + ' (heure d’Abidjan) : ' + (t.indexOf('❌') === 0 ? 'ce coupon n’est plus jouable (cote changée, match commencé ou non vérifié).' : t.indexOf('⚠️') === 0 ? 'les cotes lues sont trop anciennes.' : 'trop proche du coup d’envoi.') + '\nTouche « Actualiser les coupons en temps réel » pour en avoir de bons.';
+      return;
+    }
+    valides()[cle] = { t: now }; sauver();
+    dessinerValidation(stamp, el, cle);
+    try{ if(texte) copyToClipboard(texte + '\nValidé à ' + hms(now) + ' (heure d’Abidjan)', bt); }catch(e){}
+  }
+  function pastille(legs, texte){
+    const w = h('div', {}), el = h('div', { class: 'bcCoupon' }); el.legs = legs; el.style.fontWeight = 'bold'; majCoupon(el);
+    const cle = cleCoupon(legs), stamp = h('div', { class: 'bcValide', style: 'white-space:pre-line;font-size:12.5px;font-weight:700;margin-top:6px;' });
+    stamp.verifier = () => dessinerValidation(stamp, el, cle);
+    const bt = h('button', { class: 'btn btn-primary btn-small', type: 'button', style: 'width:100%;margin-top:6px;', text: '✅ Valider ce coupon maintenant', onclick: ev => validerCoupon(el, stamp, cle, texte, ev.currentTarget) });
+    w.appendChild(el); w.appendChild(bt); w.appendChild(stamp); stamp.verifier();
+    return w;
+  }
+  setInterval(() => { document.querySelectorAll('.bcCoupon').forEach(majCoupon); document.querySelectorAll('.bcValide').forEach(z => { if(z.verifier) z.verifier(); }); }, 30000);
+
+  /* ---------- bouton « Actualiser les coupons en temps réel » : heure recalée, cotes Betclic CI, stats + actualités du monde, puis coupons refaits ---------- */
+  let actuCoupons = false;
+  const delai = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r('délai'), ms))]);
+  const jourAbj = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  async function actualiserCoupons(){
+    if(actuCoupons) return; actuCoupons = true;
+    const btn = $('bcActuCoupons'), st = $('bcActuCouponsEtat'), B = window.BetclicJournal, S = window.BetclicStats, soucis = [], t0 = tempsAbj();
+    if(btn) btn.disabled = true;
+    const etape = t => { if(st){ st.style.color = ''; st.textContent = '⏳ ' + hms(tempsAbj()) + ' (heure d’Abidjan) — ' + t; } };
+    try{
+      etape('1/3 · heure recalée sur Betclic, puis lecture des cotes de Betclic CI (tous les sports)…');
+      try{ if(B && B.relire){ const r = await delai(B.relire(), 70000); if(r === 'délai') soucis.push('Betclic CI n’a pas répondu à temps'); } }catch(e){ soucis.push('Betclic CI injoignable'); }
+      recalculer();
+      etape('2/3 · stats, blessés et actualités du monde (tous les sports)…');
+      try{ if(S && S.actualiser){ const r = await delai(S.actualiser('rapide'), 90000); if(r === 'délai') soucis.push('les stats sont encore en cours de lecture'); } }catch(e){ soucis.push('stats indisponibles'); }
+      etape('3/3 · calcul des coupons…');
+      recalculer();
+    } finally {
+      const fin = tempsAbj(), lu = B && B.derniere ? B.derniere() : 0, nb = dernier && dernier.combos ? dernier.combos.length : 0, frais = !!lu && lu >= t0 - 1000;
+      if(!frais) soucis.unshift('les cotes de Betclic CI n’ont pas pu être relues : celles affichées sont anciennes');
+      if(st){
+        st.style.color = soucis.length ? '#ea580c' : '#16a34a';
+        st.textContent = (soucis.length ? '⚠️' : '✅') + ' Coupons actualisés le ' + jourAbj.format(new Date(fin)) + ' à ' + hms(fin) + ' (heure d’Abidjan)\nCotes Betclic CI lues à ' + (lu ? hms(lu) : '—') + ' · ' + nb + ' coupon(s) refait(s)' +
+          (soucis.length ? '\n⚠️ ' + soucis.join(' · ') : '') + '\nUn coupon est jouable tant qu’il affiche « ✅ OK » : touche « Valider ce coupon maintenant » juste avant de le jouer.';
+      }
+      if(btn) btn.disabled = false; actuCoupons = false;
+    }
+  }
   /* caméléon : la confiance par sport suit les résultats réels des favoris déjà affichés */
   function ajuste(sport, p){
     const l = Object.values(etat.picks || {}).filter(x => x.sport === sport && x.res !== undefined);
@@ -10727,7 +10819,7 @@ window.ProchainCommun = (function(){
   API.pourRobot = now => pourRobotDe(J.events, J.filtre, now);
   API.version = () => J.maj + '#' + J.filtre.sportsHors.join(',') + '#' + J.filtre.liguesHors.join(',');
   API.ecart = () => ecart;
-  API.derniere = () => J.maj || maintenant();
+  API.derniere = () => J.maj || 0;
   API.prochaine = () => J.auto ? Math.max(J.maj + 60000, pauseJusqua) : 0;   // heure (corrigée) de la prochaine lecture automatique ; 0 = lecture automatique coupée
   API.occupe = () => occupe;
   API.rafraichir = () => dessinerListe(maintenant());   // appelé par le robot après chaque calcul : les lignes montrent ses vraies analyses
@@ -11033,6 +11125,12 @@ window.ProchainCommun = (function(){
     if(def){ def.checked = !!J.defile; def.addEventListener('change', () => { J.defile = def.checked; sauver(); }); }
     const fond = $('bcJFond'); if(fond){ fond.checked = !!J.fond; fond.addEventListener('change', () => { J.fond = fond.checked; sauver(); if(J.fond) setTimeout(tic, 50); }); }
     const b = $('bcJActu'); if(b) b.addEventListener('click', () => { pauseJusqua = 0; actualiser(true, true); });
+    // pour le bouton « Actualiser les coupons » : attend la fin d'une lecture déjà en cours, puis relit Betclic CI tout de suite
+    API.relire = async () => {
+      try{ await sondeHeure(J.cfg, true); }catch(e){}      // l'heure de Betclic d'abord : tout le reste se compte en heure d'Abidjan exacte
+      const t0 = Date.now(); while(occupe && Date.now() - t0 < 40000) await pause(400);
+      pauseJusqua = 0; return actualiser(true, true);
+    };
     const z = $('bcJListe');
     if(z) ['touchstart', 'pointerdown', 'wheel', 'mousedown'].forEach(n => z.addEventListener(n, () => { pauseDefile = maintenant() + 6000; }, { passive: true }));
     if(z) z.addEventListener('scroll', () => { if(restantAff > 0 && z.scrollHeight - z.scrollTop - z.clientHeight < 500) etendre(); }, { passive: true });
@@ -11069,6 +11167,9 @@ window.ProchainCommun = (function(){
 <script src="shaman-vocal.js" charset="utf-8"></script>
 <script src="shaman-crash.js" charset="utf-8"></script>
 <script src="shaman-fusee.js" charset="utf-8"></script>
+<script src="shaman-trader.js" charset="utf-8"></script>
+<script src="shaman-coach.js" charset="utf-8"></script>
+<script src="shaman-stats.js" charset="utf-8"></script>
 <script>
 /* Cadenas des clés : fermé = masquée et non modifiable (état à chaque ouverture) */
 ['bcCle','scanGroqKey','scanOcrSpaceKey','scanVisionKey'].forEach(function(id){
