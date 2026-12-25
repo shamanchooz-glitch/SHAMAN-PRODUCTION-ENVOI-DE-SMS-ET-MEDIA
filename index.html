@@ -10638,7 +10638,7 @@ window.ProchainCommun = (function(){
   // 'live' (estimé) | 'j0'..'j3' | 'loin' | 'fini'   — jours comptés en heure d'Abidjan (= UTC)
   function classer(ev, now){
     if(ev.fini) return 'fini';                                                          // Betclic ne le donne plus en direct : terminé
-    if(ev.live === true && (!ev.vu || now - ev.vu < 180000)) return 'live';            // Betclic dit « en direct » (lecture de moins de 3 min)
+    if(ev.live === true && ev.debut <= now + 600000 && (!ev.vu || now - ev.vu < 180000)) return 'live';            // Betclic dit « en direct » (lecture de moins de 3 min)
     if(ev.debut <= now) return now <= ev.debut + dureeMs(ev.sport) ? 'live' : 'fini';
     const d = Math.floor(ev.debut / JOUR) - Math.floor(now / JOUR);
     return d <= HORIZON_J ? 'j' + d : 'loin';
