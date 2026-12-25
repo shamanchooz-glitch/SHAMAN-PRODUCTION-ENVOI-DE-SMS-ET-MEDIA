@@ -10456,7 +10456,7 @@ window.ProchainCommun = (function(){
       const l = liste.filter(x => Math.floor(x.a.debut / jour) - j0 === d).sort((x, y) => y.p - x.p).slice(0, 6);
       if(!l.length) return;
       box.appendChild(h('h3', { text: nom }));
-      l.forEach(x => ligne((x.ok ? '✅ ' : '⏳ ') + heure(x.a.debut) + ' · ' + (x.a.sport || '') + ' · ' + x.a.dom + ' – ' + x.a.ext + ' → ' + x.choix + ' @ ' + x.cote.toFixed(2) + ' (' + Math.round(x.p * 100) + ' %)', x.ok));
+      l.forEach(x => { ligne((x.ok ? '✅ ' : '⏳ ') + heure(x.a.debut) + ' · ' + (x.a.sport || '') + ' · ' + x.a.dom + ' – ' + x.a.ext + ' → ' + x.choix + ' @ ' + x.cote.toFixed(2) + ' (' + Math.round(x.p * 100) + ' %)', x.ok); if(window.shamanBoutonParier) box.appendChild(window.shamanBoutonParier(x.a.dom + ' – ' + x.a.ext, '')); });
       const v = l.filter(x => x.ok), tous = [];
       for(let x = 0; x < v.length; x++) for(let y = x + 1; y < v.length; y++){
         tous.push([v[x], v[y]]);
@@ -10632,7 +10632,7 @@ window.ProchainCommun = (function(){
     const ligue = (e.competition && e.competition.name) || (info && info.comp ? joli(info.comp) : '') || '';
     const mk = meilleurMarche(e.markets, dom, ext);
     return { id: id, titre: dom && ext ? dom + ' – ' + ext : (nom || 'Événement'), dom: dom, ext: ext, debut: debut, sport: sport, ligue: ligue,
-      cotes: mk ? mk.cotes : null, labels: mk ? mk.labels : null, sur: !!(mk && mk.sur), src: 'betclic', lu: Number(e.lu) || 0,
+      cotes: mk ? mk.cotes : null, labels: mk ? mk.labels : null, sur: !!(mk && mk.sur), src: 'betclic', url: url, lu: Number(e.lu) || 0,
       live: e.isLive === true ? true : (e.isLive === false ? false : null) };   // statut « en direct » annoncé par Betclic (null = non communiqué)
   }
   // 'live' (estimé) | 'j0'..'j3' | 'loin' | 'fini'   — jours comptés en heure d'Abidjan (= UTC)
@@ -10938,6 +10938,15 @@ window.ProchainCommun = (function(){
     else t = 'analyse en cours…';
     return h('div', { class: 'bcJia', text: '🤖 ' + t });
   }
+  function boutonParier(titre, url){
+    return h('button', { class: 'btn btn-primary btn-small', type: 'button', style: 'width:100%;margin:6px 0;', text: '🎯 Parier moi-même sur Betclic CI', onclick: () => {
+      let u = url ? (/^https?:/.test(url) ? url : 'https://m.betclic.ci' + (url[0] === '/' ? '' : '/') + url) : '';
+      if(!/^https:\/\/([a-z0-9-]+\.)*betclic\.ci\//i.test(u)){ u = 'https://m.betclic.ci'; try{ navigator.clipboard.writeText(titre); }catch(e){} }
+      const N = window.ShamanNative;
+      if(N && typeof N.ouvrirUrl === 'function') N.ouvrirUrl(u); else window.open(u, '_blank');
+    } });
+  }
+  root.shamanBoutonParier = boutonParier;
   function ligneEvenement(ev, now){
     const c = h('div', { class: 'bcJc' });
     if(ev.cotes){
@@ -10951,6 +10960,7 @@ window.ProchainCommun = (function(){
     if(ev.rec === 'diff') bas.push('⚠️ ta lecture Betclic CI : ' + ev.ciCotes.map(cote).join(' / '));
     if(ev.src === 'lecture') bas.push('lu sur Betclic CI');
     if(ev.cl === 'live' && ev.src !== 'lecture') bas.push(ev.live === true ? '🔴 en direct (confirmé par Betclic)' : '⏱️ en cours estimé d’après l’heure de coup d’envoi');
+    if(ev.vu) bas.push((now - ev.vu > 180000 ? '⚠️ cote ancienne, lue à ' : 'cote lue à ') + new Date(ev.vu).toLocaleTimeString('fr-FR', { timeZone: 'Africa/Abidjan' }) + ' (Abidjan)');
     const cp = texteCompte(ev.cl, ev.debut, now);
     return h('div', { class: 'bcJ' },
       h('div', { class: 'bcJh' }, h('span', { class: 'bcJt', text: hhmm(ev.debut) }), h('span', { class: 'bcJd', text: jourCourt(ev.debut) }),
@@ -10958,7 +10968,8 @@ window.ProchainCommun = (function(){
         h('span', { class: 'bcJcompte ' + cp.c, 'data-debut': String(ev.debut), 'data-cl': ev.cl || '', text: cp.t })),
       h('div', { class: 'bcJm', text: ev.titre }), c,
       bas.length ? h('div', { class: 'bcLegSous', text: bas.join(' · ') }) : null,
-      ligneRobot(ev, now));
+      ligneRobot(ev, now),
+      boutonParier(ev.titre, ev.url));
   }
   /* chaque seconde : les durées avancent, et la liste se range d'elle-même quand un match commence (aucun clic, aucune relecture) */
   function chaqueSecondeJournal(){
